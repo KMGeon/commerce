@@ -1,0 +1,29 @@
+{
+  "project": {
+    "name": "spring-kotlin-template",
+    "language": "kotlin",
+    "framework": "spring-boot"
+  },
+  "agents": {
+    "default": "kotlin-developer",
+    "autoReview": true,
+    "reviewAgent": "code-reviewer"
+  },
+  "conventions": {
+    "basePackage": "im.geon",
+    "layers": ["interfaces", "application", "domain", "infrastructure"],
+    "entityBaseClass": "BaseEntity",
+    "exceptionClass": "CoreException",
+    "responseWrapper": "ApiResponse"
+  },
+  "testing": {
+    "framework": "junit5",
+    "mockLibrary": "mockk",
+    "containerLibrary": "testcontainers",
+    "coverageTarget": 80
+  },
+  "codeStyle": {
+    "linter": "ktlint",
+    "formatOnSave": true
+  }
+}
