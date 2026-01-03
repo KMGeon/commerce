@@ -263,19 +263,19 @@ Overall assessment: Core logic well implemented, 1 architecture violation requir
 
 **1. Missing BaseEntity Inheritance**
 
-- **Location**: `domain/payment/PaymentModel.kt:10`
-- **Problem**: `PaymentModel` entity does not extend `BaseEntity`, missing common fields (`createdAt`, `updatedAt`, `deletedAt`) and soft delete functionality.
+- **Location**: `domain/example/ExampleModel.kt:10`
+- **Problem**: `ExampleModel` entity does not extend `BaseEntity`, missing common fields (`createdAt`, `updatedAt`, `deletedAt`) and soft delete functionality.
 - **Current Code**:
 
   ```kotlin
   @Entity
-  @Table(name = "payments")
-  class PaymentModel(
+  @Table(name = "examples")
+  class ExampleModel(
       @Id
       @GeneratedValue(strategy = GenerationType.IDENTITY)
       val id: Long = 0,
-      val orderId: Long,
-      val amount: BigDecimal
+      val name: String,
+      val description: String
   )
   ```
 
@@ -283,13 +283,13 @@ Overall assessment: Core logic well implemented, 1 architecture violation requir
 
   ```kotlin
   @Entity
-  @Table(name = "payments")
-  class PaymentModel(
-      val orderId: Long,
-      val amount: BigDecimal
+  @Table(name = "examples")
+  class ExampleModel(
+      val name: String,
+      val description: String
   ) : BaseEntity() {
       override fun guard() {
-          require(amount > BigDecimal.ZERO) { "amount must be positive" }
+          require(name.isNotBlank()) { "name must not be blank" }
       }
   }
   ```

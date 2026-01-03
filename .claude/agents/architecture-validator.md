@@ -52,11 +52,11 @@ For each rule:
 
 ```yaml
 violations:
-  - file: domain/payment/PaymentService.kt
+  - file: domain/example/ExampleService.kt
     line: 15
     rule: "domain → infrastructure"
     severity: critical
-    detail: "import im.geon.infrastructure.payment.PaymentJpaRepository"
+    detail: "import im.geon.infrastructure.example.ExampleJpaRepository"
 ```
 
 ### 3. Check Naming Rules (Optional)
@@ -76,7 +76,7 @@ If convention_rules provided:
 Return validation results in the following format:
 
 ```yaml
-domain: Payment
+domain: Example
 status: passed | failed
 violations:
   - file: "..."
@@ -87,7 +87,7 @@ violations:
 warnings:
   - file: "..."
     rule: "naming"
-    detail: "PaymentInfo.kt not found"
+    detail: "ExampleInfo.kt not found"
 ```
 
 ## Notes

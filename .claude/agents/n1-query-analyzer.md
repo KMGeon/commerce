@@ -11,7 +11,7 @@ Detects N+1 query patterns through static analysis for a single entity.
 ## Input
 
 Receives the following information from the prompt:
-- `entity_name`: Entity name to analyze (e.g., Payment)
+- `entity_name`: Entity name to analyze (e.g., Example)
 - `base_package`: Base package (e.g., im.geon)
 - `app_module`: App module path (e.g., apps/commerce-api)
 - `relations`: List of relations
@@ -120,24 +120,24 @@ Determine as safe if following patterns exist:
 ### 4. Generate Results
 
 ```yaml
-entity: Payment
+entity: Example
 status: warning  # passed | warning | failed
 findings:
   - rule: lazy-loop
     severity: critical
-    file: domain/payment/PaymentService.kt
+    file: domain/example/ExampleService.kt
     line: 45
-    code: "payments.forEach { it.items.size }"
+    code: "examples.forEach { it.items.size }"
     description: "Accessing LAZY collection 'items' in loop"
     suggestion: "Use @EntityGraph or fetchJoin()"
 
   - rule: missing-fetch-join
     severity: warning
-    file: infrastructure/payment/PaymentRepositoryImpl.kt
+    file: infrastructure/example/ExampleRepositoryImpl.kt
     line: 23
-    code: "selectFrom(payment).fetch()"
+    code: "selectFrom(example).fetch()"
     description: "No fetch join for related entity"
-    suggestion: "Add .leftJoin(payment.items).fetchJoin()"
+    suggestion: "Add .leftJoin(example.items).fetchJoin()"
 ```
 
 ## Output
@@ -145,7 +145,7 @@ findings:
 Return validation results in the following format:
 
 ```yaml
-entity: Payment
+entity: Example
 status: passed | warning | failed
 findings:
   - rule: "{rule_id}"

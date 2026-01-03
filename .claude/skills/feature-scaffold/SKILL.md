@@ -38,7 +38,7 @@ apps/commerce-api/src/main/kotlin/im/geon/
     ├── {Domain}RepositoryImpl.kt
     └── {Domain}JpaRepository.kt
 
-apps/payment-api/src/test/kotlin/im/geon/
+apps/commerce-api/src/test/kotlin/im/geon/
 ├── domain/{domain}/
 │   ├── {Domain}ModelTest.kt
 │   └── {Domain}ServiceIntegrationTest.kt

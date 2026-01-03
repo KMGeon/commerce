@@ -35,14 +35,14 @@ Analyze Controller and ApiSpec to generate API documentation in IntelliJ HTTP Cl
 - GET requests: Include Query Parameter examples
 - POST/PUT/PATCH requests: Include Request Body JSON examples (based on DTO)
 - Replace Path Variables with example values (e.g., `{exampleId}` → `1`)
-- Use `{{payment-api}}` for environment variables (refer to http-client.env.json)
+- Use `{{commerce-api}}` for environment variables (refer to http-client.env.json)
 - If file exists, only add new endpoints (preserve existing content)
 
 ## Example Output
 
 ```http
 ### Get Example - Retrieve example by ID
-GET {{payment-api}}/api/v1/examples/1
+GET {{commerce-api}}/api/v1/examples/1
 
 ### Create Example - Create a new example
 POST {{commerce-api}}/api/v1/examples

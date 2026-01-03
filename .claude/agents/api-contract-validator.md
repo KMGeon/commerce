@@ -14,7 +14,7 @@ Receives the following information from the prompt:
 - `domain_name`: Domain name to validate (e.g., Example)
 - `version`: API version (e.g., 1)
 - `base_package`: Base package (e.g., im.geon)
-- `app_module`: App module path (e.g., apps/payment-api)
+- `app_module`: App module path (e.g., apps/commerce-api)
 - `files`: File paths to check (controller, api_spec, dto)
 
 ## Validation Rules
